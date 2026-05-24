@@ -1,10 +1,10 @@
-import React from 'react'
+import type { ReactNode } from 'react'
 import Sidebar from '../Sidebar/Sidebar'
 import Navbar from '../Navbar/Navbar'
 import "./Layout.css"
 
 interface LayoutProps {
-    children: React.ReactNode
+    children: ReactNode
 }
 
 const Layout = ({ children }: LayoutProps) => {

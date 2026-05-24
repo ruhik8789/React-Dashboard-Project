@@ -1,0 +1,102 @@
+.stat-card {
+    min-height: 204px;
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    background: #171717;
+    color: #00c47a;
+    box-shadow: inset 0 -54px 72px rgba(0, 196, 122, 0.08);
+}
+
+.stat-card:hover {
+    border-color: #3d3d3d;
+}
+
+.stat-card--green {
+    color: #00c47a;
+}
+
+.stat-card--cyan {
+    color: #00a9b8;
+    box-shadow: inset 0 -54px 72px rgba(0, 169, 184, 0.08);
+}
+
+.stat-card--blue {
+    color: #2996ee;
+    box-shadow: inset 0 -54px 72px rgba(41, 150, 238, 0.08);
+}
+
+.stat-card--amber {
+    color: #eda400;
+    box-shadow: inset 0 -54px 72px rgba(237, 164, 0, 0.08);
+}
+
+.stat-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.stat-card h4 {
+    color: #727c84;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-card p {
+    margin-top: 16px;
+    color: #eef2f6;
+    font-size: clamp(30px, 2.2vw, 36px);
+    line-height: 1;
+    font-weight: 800;
+}
+
+.stat-card__icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.stat-card__icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.stat-card__change {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    color: #727c84;
+    font-size: 15px;
+}
+
+.stat-card__change strong {
+    color: #31cf55;
+}
+
+.stat-card__change--down strong,
+.stat-card__change--down svg {
+    color: #ff2732;
+}
+
+.stat-card__sparkline {
+    width: calc(100% + 2px);
+    height: 72px;
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: 0;
+}
+
+@supports not (background: color-mix(in srgb, red, transparent)) {
+    .stat-card__icon {
+        background: rgba(0, 196, 122, 0.14);
+    }
+}

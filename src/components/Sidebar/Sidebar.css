@@ -1,25 +1,242 @@
 .sidebar {
-    width: 250px;
-    background-color: #111827;
-    padding: 20px;
-    border-right: 1px solid #1f2937;
+    width: 352px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #030303;
+    border-right: 1px solid #202020;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.sidebar__brand {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    border-bottom: 1px solid #202020;
+}
+
+.sidebar__brand-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #00c47a;
+    color: #00150d;
+}
+
+.sidebar__brand-icon svg {
+    width: 24px;
+    height: 24px;
 }
 
 .logo {
-    margin-bottom: 40px;
+    color: #f2f4f6;
+    font-size: 20px;
+    line-height: 1.1;
 }
 
-nav {
+.sidebar__brand p {
+    margin-top: 6px;
+    color: #686868;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar__nav {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
+    padding: 30px 14px 0;
+    overflow: hidden;
 }
 
-nav a {
-    color: #9ca3af;
+.sidebar__section-title,
+.sidebar__groups button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    background: transparent;
+    color: #4f4f4f;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sidebar__section-title {
+    padding: 0 16px;
+}
+
+.sidebar__links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar__links a,
+.sidebar__docs {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-radius: 12px;
+    padding: 0 18px;
+    color: #9c9c9c;
     font-size: 18px;
+    font-weight: 700;
 }
 
-nav a:hover {
-    color: white;
+.sidebar__links a svg,
+.sidebar__docs svg {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 auto;
+}
+
+.sidebar__links a:hover,
+.sidebar__docs:hover {
+    color: #f4f7fb;
+    background: #111;
+}
+
+.sidebar__links a.active {
+    color: #00c47a;
+    background: #171717;
+}
+
+.sidebar__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 16px 6px;
+    border-bottom: 1px solid #202020;
+}
+
+.sidebar__groups button {
+    padding: 0;
+    color: #4d4d4d;
+}
+
+.sidebar__docs {
+    margin: 2px 0 0;
+    border-radius: 0;
+    padding-left: 18px;
+}
+
+.sidebar__user {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 24px;
+    border-top: 1px solid #202020;
+}
+
+.sidebar__avatar {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #00c47a;
+    color: #00150d;
+    font-size: 14px;
+    font-weight: 800;
+    flex: 0 0 auto;
+}
+
+.sidebar__user div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar__user strong,
+.sidebar__user span {
+    display: block;
+}
+
+.sidebar__user strong {
+    color: #f1f3f5;
+    font-size: 19px;
+}
+
+.sidebar__user span {
+    margin-top: 4px;
+    color: #787878;
+    font-size: 16px;
+}
+
+.sidebar__user > svg {
+    width: 21px;
+    height: 21px;
+    color: #7f7f7f;
+}
+
+.sidebar__collapse {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #303030;
+    border-radius: 999px;
+    background: #171717;
+    color: #f3f3f3;
+    position: absolute;
+    right: -17px;
+    top: 110px;
+    z-index: 2;
+}
+
+.sidebar__collapse svg {
+    rotate: 180deg;
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 88px;
+    }
+
+    .sidebar__brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sidebar__brand div:last-child,
+    .sidebar__section-title,
+    .sidebar__groups,
+    .sidebar__docs span,
+    .sidebar__user div:nth-child(2),
+    .sidebar__user > svg {
+        display: none;
+    }
+
+    .sidebar__nav {
+        padding-inline: 12px;
+    }
+
+    .sidebar__links a,
+    .sidebar__docs {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sidebar__user {
+        justify-content: center;
+        padding: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
 }
