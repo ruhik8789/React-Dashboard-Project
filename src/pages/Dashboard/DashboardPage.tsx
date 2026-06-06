@@ -1,31 +1,19 @@
 import Layout from '../../components/Layout/Layout'
 import StatCard from '../../components/StatCard/StatCard'
-import {
-  BarElement,
-  CategoryScale,
-  Chart as ChartJS,
-  Filler,
-  LinearScale,
-  LineElement,
-  PointElement,
-  ArcElement,
-  Tooltip,
-} from 'chart.js'
 import type { ChartData, ChartOptions } from 'chart.js'
-import { Bar, Doughnut, Line } from 'react-chartjs-2'
-import { FiDollarSign, FiEye, FiShoppingCart, FiUsers } from 'react-icons/fi'
+import ChartCard from '../../components/ChartCard/ChartCard'
+import {
+  FiArrowUpRight,
+  FiCreditCard,
+  FiDollarSign,
+  FiEye,
+  FiMessageSquare,
+  FiShoppingCart,
+  FiStar,
+  FiUserPlus,
+  FiUsers,
+} from 'react-icons/fi'
 import './DashboardPage.css'
-
-ChartJS.register(
-  ArcElement,
-  BarElement,
-  CategoryScale,
-  Filler,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Tooltip,
-)
 
 const statCards = [
   {
@@ -91,6 +79,138 @@ const conversionData = [
   { name: 'Fri', value: 70 },
   { name: 'Sat', value: 48 },
   { name: 'Sun', value: 58 },
+]
+
+const monthlyGoals = [
+  {
+    label: 'Monthly Revenue',
+    current: '48,295',
+    target: '55,000',
+    progress: 88,
+    color: '#00c47a',
+  },
+  {
+    label: 'New Customers',
+    current: '847',
+    target: '1,000',
+    progress: 85,
+    color: '#00a9b8',
+  },
+  {
+    label: 'Conversion Rate',
+    current: '3.8',
+    target: '5',
+    progress: 76,
+    color: '#2996ee',
+  },
+]
+
+const recentOrders = [
+  {
+    customer: 'Emma Wilson',
+    email: 'emma@example.com',
+    initials: 'EW',
+    orderId: 'ORD-7891',
+    product: 'Pro Dashboard License',
+    status: 'Completed',
+    amount: '$299.00',
+    tone: 'green',
+  },
+  {
+    customer: 'James Chen',
+    email: 'james@company.io',
+    initials: 'JC',
+    orderId: 'ORD-7890',
+    product: 'Team Plan Upgrade',
+    status: 'Processing',
+    amount: '$599.00',
+    tone: 'cyan',
+  },
+  {
+    customer: 'Sofia Garcia',
+    email: 'sofia@startup.co',
+    initials: 'SG',
+    orderId: 'ORD-7889',
+    product: 'Enterprise License',
+    status: 'Completed',
+    amount: '$1,499.00',
+    tone: 'blue',
+  },
+  {
+    customer: 'Alex Thompson',
+    email: 'alex@dev.com',
+    initials: 'AT',
+    orderId: 'ORD-7888',
+    product: 'Single License',
+    status: 'Pending',
+    amount: '$79.00',
+    tone: 'amber',
+  },
+  {
+    customer: 'Maria Santos',
+    email: 'maria@agency.co',
+    initials: 'MS',
+    orderId: 'ORD-7887',
+    product: 'Pro Dashboard License',
+    status: 'Completed',
+    amount: '$299.00',
+    tone: 'purple',
+  },
+  {
+    customer: 'David Kim',
+    email: 'david@tech.io',
+    initials: 'DK',
+    orderId: 'ORD-7886',
+    product: 'Team Plan Upgrade',
+    status: 'Cancelled',
+    amount: '$599.00',
+    tone: 'green',
+  },
+]
+
+const recentActivity = [
+  {
+    title: 'New order placed',
+    description: 'Emma Wilson purchased Pro Dashboard License',
+    time: '2 min ago',
+    icon: FiShoppingCart,
+    tone: 'green',
+  },
+  {
+    title: 'New customer registered',
+    description: 'James Chen created an account',
+    time: '15 min ago',
+    icon: FiUserPlus,
+    tone: 'cyan',
+  },
+  {
+    title: '5-star review received',
+    description: '"Amazing template, exactly what I needed!"',
+    time: '1 hour ago',
+    icon: FiStar,
+    tone: 'purple',
+  },
+  {
+    title: 'Payment received',
+    description: '$1,499 from Sofia Garcia',
+    time: '2 hours ago',
+    icon: FiCreditCard,
+    tone: 'blue',
+  },
+  {
+    title: 'Support ticket resolved',
+    description: 'Ticket #4521 marked as resolved',
+    time: '3 hours ago',
+    icon: FiMessageSquare,
+    tone: 'amber',
+  },
+  {
+    title: 'New order placed',
+    description: 'Alex Thompson purchased Single License',
+    time: '5 hours ago',
+    icon: FiShoppingCart,
+    tone: 'green',
+  },
 ]
 
 const revenueChartData: ChartData<'line'> = {
@@ -249,41 +369,40 @@ const DashboardPage = () => {
         </div>
 
         <div className="dashboard__grid">
-          <section className="dashboard-panel dashboard-panel--wide">
-            <div className="dashboard-panel__header">
-              <div>
-                <h2>Overview</h2>
-                <p>Monthly performance for the current year</p>
-              </div>
+          <ChartCard
+            type="line"
+            title="Overview"
+            subtitle="Monthly performance for the current year"
+            data={revenueChartData}
+            options={revenueChartOptions}
+            className="dashboard-panel--wide"
+            chartClassName="dashboard-chart"
+            actions={
               <div className="dashboard-tabs" aria-label="Metric tabs">
                 <button className="active" type="button">Revenue</button>
                 <button type="button">Orders</button>
                 <button type="button">Profit</button>
               </div>
-            </div>
+            }
+          />
 
-            <div className="dashboard-chart">
-              <Line data={revenueChartData} options={revenueChartOptions} />
-            </div>
-          </section>
-
-          <section className="dashboard-panel traffic-panel">
-            <div className="dashboard-panel__header">
-              <div>
-                <h2>Traffic Sources</h2>
-                <p>Where your visitors come from</p>
+          <ChartCard
+            type="doughnut"
+            title="Traffic Sources"
+            subtitle="Where your visitors come from"
+            data={trafficChartData}
+            options={trafficChartOptions}
+            className="traffic-panel"
+            chartClassName="traffic-panel__body"
+            canvasClassName="traffic-panel__chart"
+            canvasChildren={
+              <div className="traffic-panel__total">
+                <strong>284K</strong>
+                <span>Visits</span>
               </div>
-            </div>
-
-            <div className="traffic-panel__body">
-              <div className="traffic-panel__chart">
-                <Doughnut data={trafficChartData} options={trafficChartOptions} />
-                <div className="traffic-panel__total">
-                  <strong>284K</strong>
-                  <span>Visits</span>
-                </div>
-              </div>
-
+            }
+          >
+            <>
               <div className="traffic-panel__legend">
                 {trafficData.map((item) => (
                   <div key={item.name}>
@@ -293,8 +412,8 @@ const DashboardPage = () => {
                   </div>
                 ))}
               </div>
-            </div>
-          </section>
+            </>
+          </ChartCard>
 
           <section className="dashboard-panel conversion-panel">
             <div className="dashboard-panel__header">
@@ -305,7 +424,113 @@ const DashboardPage = () => {
               <strong>18.4%</strong>
             </div>
             <div className="conversion-panel__chart">
-              <Bar data={conversionChartData} options={conversionChartOptions} />
+              <ChartCard
+                type="bar"
+                data={conversionChartData}
+                options={conversionChartOptions}
+                className="chart-card--bare"
+                chartClassName="conversion-panel__chart-inner"
+              />
+            </div>
+          </section>
+
+          <section className="dashboard-panel goals-panel">
+            <div className="dashboard-panel__header">
+              <div>
+                <h2>Monthly Goals</h2>
+                <p>Track progress toward targets</p>
+              </div>
+            </div>
+
+            <div className="goals-panel__list">
+              {monthlyGoals.map((goal) => (
+                <div className="goal-item" key={goal.label}>
+                  <div className="goal-item__top">
+                    <strong>{goal.label}</strong>
+                    <span>{goal.progress}%</span>
+                  </div>
+                  <div className="goal-item__bar">
+                    <span style={{ width: `${goal.progress}%`, background: goal.color }} />
+                  </div>
+                  <div className="goal-item__bottom">
+                    <span>{goal.current}</span>
+                    <span>Target: {goal.target}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="dashboard__grid dashboard__grid--lower">
+          <section className="dashboard-panel orders-panel dashboard-panel--wide">
+            <div className="dashboard-panel__header">
+              <div>
+                <h2>Recent Orders</h2>
+                <p>Latest transactions from your store</p>
+              </div>
+              <a className="dashboard-link" href="/orders">
+                View all
+                <FiArrowUpRight />
+              </a>
+            </div>
+
+            <div className="orders-table">
+              <div className="orders-table__head">
+                <span>Customer</span>
+                <span>Order ID</span>
+                <span>Product</span>
+                <span>Status</span>
+                <span>Amount</span>
+              </div>
+
+              {recentOrders.map((order) => (
+                <div className="orders-table__row" key={order.orderId}>
+                  <div className="orders-table__customer">
+                    <span className={`orders-table__avatar orders-table__avatar--${order.tone}`}>
+                      {order.initials}
+                    </span>
+                    <div>
+                      <strong>{order.customer}</strong>
+                      <p>{order.email}</p>
+                    </div>
+                  </div>
+                  <span>{order.orderId}</span>
+                  <strong>{order.product}</strong>
+                  <span className={`status-pill status-pill--${order.status.toLowerCase()}`}>
+                    {order.status}
+                  </span>
+                  <strong className="orders-table__amount">{order.amount}</strong>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="dashboard-panel activity-panel">
+            <div className="dashboard-panel__header">
+              <div>
+                <h2>Recent Activity</h2>
+                <p>Latest events from your store</p>
+              </div>
+              <a className="dashboard-link" href="/activity">
+                View all
+                <FiArrowUpRight />
+              </a>
+            </div>
+
+            <div className="activity-panel__list">
+              {recentActivity.map(({ title, description, time, icon: Icon, tone }) => (
+                <div className="activity-item" key={`${title}-${time}`}>
+                  <span className={`activity-item__icon activity-item__icon--${tone}`}>
+                    <Icon />
+                  </span>
+                  <div>
+                    <strong>{title}</strong>
+                    <p>{description}</p>
+                    <span>{time}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
         </div>
